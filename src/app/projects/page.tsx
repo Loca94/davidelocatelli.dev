@@ -12,6 +12,38 @@ import {
   CardTitle,
 } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { cn } from '@/lib/utils';
+
+// Each technology keeps the same Nord colour on every card (light theme only)
+const TAG_COLORS: Record<string, string> = {
+  'Next.js': 'bg-nord-frost-blue/50',
+  SvelteKit: 'bg-nord-frost-blue/50',
+  'Tailwind CSS': 'bg-nord-frost-cyan/50',
+  'Shadcn UI': 'bg-nord-frost-teal/50',
+  'Framer Motion': 'bg-nord-purple/50',
+  Lottie: 'bg-nord-purple/50',
+  i18n: 'bg-nord-yellow/50',
+  Strapi: 'bg-nord-orange/50',
+  GraphQL: 'bg-nord-orange/50',
+  AWS: 'bg-nord-yellow/50',
+  Mapbox: 'bg-nord-green/50',
+};
+
+function TechBadge({ tag }: { tag: string }) {
+  return (
+    <Badge
+      variant="outline"
+      className={cn(
+        TAG_COLORS[tag] && [
+          TAG_COLORS[tag],
+          'border-transparent dark:border-neutral-800 dark:bg-transparent',
+        ],
+      )}
+    >
+      {tag}
+    </Badge>
+  );
+}
 
 export const metadata: Metadata = pageMetadata({
   title: 'Projects',
@@ -39,7 +71,7 @@ function ProjectCard({
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Card className="transition-colors dark:group-hover:border-neutral-400">
+      <Card className="transition-colors group-hover:border-neutral-400">
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle>{title}</CardTitle>
@@ -48,12 +80,7 @@ function ProjectCard({
           <CardDescription className="mt-3">{description}</CardDescription>
           <div className="mt-2 flex flex-wrap gap-2">
             <Badge variant="outline">{year}</Badge>
-            {tags &&
-              tags.map((tag) => (
-                <Badge key={tag} variant="outline">
-                  {tag}
-                </Badge>
-              ))}
+            {tags && tags.map((tag) => <TechBadge key={tag} tag={tag} />)}
           </div>
         </CardHeader>
       </Card>
@@ -95,7 +122,7 @@ export default function ProjectsPage() {
               <FadeIn>
                 <Card
                   tabIndex={0}
-                  className="group transition-colors dark:hover:border-neutral-400"
+                  className="group transition-colors hover:border-neutral-400"
                 >
                   <CardHeader>
                     <div className="flex items-center justify-between">
@@ -112,11 +139,11 @@ export default function ProjectsPage() {
                     </CardDescription>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Badge variant="outline">2021-2023</Badge>
-                      <Badge variant="outline">SvelteKit</Badge>
-                      <Badge variant="outline">Strapi</Badge>
-                      <Badge variant="outline">AWS</Badge>
-                      <Badge variant="outline">Mapbox</Badge>
-                      <Badge variant="outline">GraphQL</Badge>
+                      <TechBadge tag="SvelteKit" />
+                      <TechBadge tag="Strapi" />
+                      <TechBadge tag="AWS" />
+                      <TechBadge tag="Mapbox" />
+                      <TechBadge tag="GraphQL" />
                     </div>
                   </CardHeader>
                 </Card>

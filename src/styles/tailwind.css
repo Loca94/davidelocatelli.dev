@@ -2,6 +2,23 @@
 
 @config '../../tailwind.config.ts';
 
+/* Nord palette: https://www.nordtheme.com/docs/colors-and-palettes */
+@theme {
+  --color-nord-frost-teal: #8fbcbb;
+  --color-nord-frost-cyan: #88c0d0;
+  --color-nord-frost-blue: #81a1c1;
+  --color-nord-green: #a3be8c;
+  --color-nord-yellow: #ebcb8b;
+  --color-nord-orange: #d08770;
+  --color-nord-purple: #b48ead;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -11,6 +28,39 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  /*
+    Light theme ("Nord Snow"): retints Tailwind's neutral scale with Nord's
+    Polar Night and Snow Storm greys, so every unprefixed neutral class picks
+    it up. The dark theme keeps Tailwind's stock neutrals.
+  */
+  :root:not(.dark) {
+    --color-neutral-50: #f7f8fb;
+    --color-neutral-100: #e5e9f0;
+    --color-neutral-200: #d8dee9;
+    --color-neutral-300: #c2cad8;
+    --color-neutral-400: #8c95a8;
+    --color-neutral-500: #5f697d;
+    --color-neutral-600: #4c566a;
+    --color-neutral-700: #434c5e;
+    --color-neutral-800: #3b4252;
+    --color-neutral-900: #2e3440;
+    --color-neutral-950: #242933;
+  }
+
+  :root {
+    color-scheme: light;
+    --page: #eceff4;
+    --muted: var(--color-neutral-600);
+    --accent: var(--color-emerald-700);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --page: var(--color-neutral-950);
+    --muted: var(--color-neutral-400);
+    --accent: var(--color-emerald-500);
+  }
+
   *,
   ::after,
   ::before,
@@ -58,6 +108,21 @@
 }
 
 .animated-border {
+  /* Light: an aurora tail of Nord purple, blue and cyan running into emerald */
+  background: conic-gradient(
+    from var(--border-angle),
+    #88c0d0,
+    #10b981 40deg,
+    transparent 90deg,
+    transparent 250deg,
+    #b48ead 290deg,
+    #5e81ac 325deg,
+    #88c0d0
+  );
+  animation: border-spin 4s linear infinite;
+}
+
+.dark .animated-border {
   background: conic-gradient(
     from var(--border-angle),
     #fff,
@@ -65,7 +130,6 @@
     transparent 300deg,
     #fff
   );
-  animation: border-spin 4s linear infinite;
 }
 
 .animated-border-highlight {

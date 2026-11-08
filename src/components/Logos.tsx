@@ -25,9 +25,9 @@ function Logo(props: ComponentPropsWithoutRef<'svg'>) {
           y2="15"
           gradientUnits="userSpaceOnUse"
         >
-          <stop className="stop-color-gray group-hover:stop-color-emerald transition-all duration-300" />
+          <stop className="stop-color-emerald dark:stop-color-gray dark:group-hover:stop-color-emerald transition-all duration-300" />
           <stop
-            className="stop-color-gray group-hover:stop-color-emerald transition-all duration-300"
+            className="stop-color-emerald dark:stop-color-gray dark:group-hover:stop-color-emerald transition-all duration-300"
             offset="1"
             stopOpacity="0"
           />
@@ -40,8 +40,16 @@ function Logo(props: ComponentPropsWithoutRef<'svg'>) {
           y2="19"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#E5E5E5" stopOpacity="0" />
-          <stop offset="1" stopColor="#E5E5E5" />
+          <stop
+            className="text-neutral-800 dark:text-neutral-200"
+            stopColor="currentColor"
+            stopOpacity="0"
+          />
+          <stop
+            className="text-neutral-800 dark:text-neutral-200"
+            offset="1"
+            stopColor="currentColor"
+          />
         </linearGradient>
       </defs>
     </svg>

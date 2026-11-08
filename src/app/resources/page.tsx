@@ -44,15 +44,15 @@ export default function ResourcesPage() {
         <div className="grid gap-x-6 gap-y-12">
           <FadeIn>
             <Link href="/resources/icons" className="group">
-              <div className="relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-lg border border-emerald-300/50 bg-emerald-100 transition duration-300 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
-                <DotPattern className="mask-[radial-gradient(250px_circle_at_center,transparent,transparent,white)] opacity-50" />
+              <div className="bg-nord-frost-teal relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-lg border border-transparent transition duration-300 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
+                <DotPattern className="hidden mask-[radial-gradient(250px_circle_at_center,transparent,transparent,white)] opacity-50 dark:block" />
                 <SlotMachineIcons reels={reels} />
               </div>
               <div>
                 <h2 className="font-medium text-neutral-900 dark:text-neutral-200">
                   Icons
                 </h2>
-                <p className="text-sm text-neutral-400">
+                <p className="text-muted text-sm">
                   Collection of free and amazing icons for your projects.
                 </p>
               </div>
@@ -61,15 +61,15 @@ export default function ResourcesPage() {
 
           <FadeIn>
             <Link href="/resources/websites" className="group">
-              <div className="relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] justify-center overflow-hidden rounded-lg border border-emerald-300/50 bg-emerald-100 px-4 py-8 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
-                <DotPattern className="mask-[linear-gradient(to_bottom,white,transparent,transparent)] opacity-50" />
+              <div className="bg-nord-frost-blue relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] justify-center overflow-hidden rounded-lg border border-transparent px-4 py-8 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
+                <DotPattern className="hidden mask-[linear-gradient(to_bottom,white,transparent,transparent)] opacity-50 dark:block" />
                 <StackingWebsites />
               </div>
               <div>
                 <h2 className="font-medium text-neutral-900 dark:text-neutral-200">
                   Websites
                 </h2>
-                <p className="text-sm text-neutral-400">
+                <p className="text-muted text-sm">
                   Some of the best websites I found by surfing the web.
                 </p>
               </div>

@@ -65,13 +65,13 @@ export default function Home() {
           </FadeIn>
           <FadeIn>
             <a
-              className="block w-fit font-medium text-neutral-400 dark:text-neutral-500"
+              className="block w-fit font-medium text-neutral-500 dark:text-neutral-400"
               href="https://www.accenture.com"
               target="_blank"
               rel="noopener noreferrer"
             >
               Senior Developer at{' '}
-              <span className="transition duration-300 hover:underline hover:decoration-neutral-200 hover:underline-offset-2 dark:hover:text-neutral-300 dark:hover:decoration-emerald-500">
+              <span className="transition duration-300 hover:text-neutral-800 hover:underline hover:decoration-emerald-600 hover:underline-offset-2 dark:hover:text-neutral-300 dark:hover:decoration-emerald-500">
                 Accenture
               </span>
               <span className="sr-only"> (opens in new tab)</span>
@@ -98,7 +98,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/about"
-                  className="block w-fit py-2 font-medium text-neutral-800 transition duration-300 dark:text-neutral-200 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-800 underline decoration-emerald-500 decoration-2 underline-offset-4 transition duration-300 dark:text-neutral-200 dark:no-underline"
                 >
                   About
                 </Link>
@@ -108,7 +108,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/projects"
-                  className="block w-fit py-2 font-medium text-neutral-800 transition duration-300 dark:text-neutral-200 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-800 underline decoration-emerald-500 decoration-2 underline-offset-4 transition duration-300 dark:text-neutral-200 dark:no-underline"
                 >
                   Projects
                 </Link>
@@ -118,7 +118,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/resources"
-                  className="block w-fit py-2 font-medium text-neutral-800 transition duration-300 dark:text-neutral-200 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-800 underline decoration-emerald-500 decoration-2 underline-offset-4 transition duration-300 dark:text-neutral-200 dark:no-underline"
                 >
                   Resources
                 </Link>
@@ -133,7 +133,7 @@ export default function Home() {
               <li>
                 <a
                   href="mailto:davidelocatelli.dev@gmail.com"
-                  className="block w-fit py-2 font-medium text-neutral-400 transition duration-300 hover:text-emerald-600 dark:text-neutral-600 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-500 transition duration-300 dark:text-neutral-400"
                 >
                   Email
                 </a>
@@ -143,7 +143,7 @@ export default function Home() {
               <li>
                 <a
                   href="/resume.pdf"
-                  className="block w-fit py-2 font-medium text-neutral-400 transition duration-300 hover:text-emerald-600 dark:text-neutral-600 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-500 transition duration-300 dark:text-neutral-400"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -158,7 +158,7 @@ export default function Home() {
                   href="https://www.linkedin.com/in/davide-locatelli-dev/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-fit py-2 font-medium text-neutral-400 transition duration-300 hover:text-emerald-600 dark:text-neutral-600 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-500 transition duration-300 dark:text-neutral-400"
                 >
                   LinkedIn
                   <span className="sr-only"> (opens in new tab)</span>
@@ -171,7 +171,7 @@ export default function Home() {
                   href="https://github.com/Loca94/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-fit py-2 font-medium text-neutral-400 transition duration-300 hover:text-emerald-600 dark:text-neutral-600 dark:hover:text-emerald-500"
+                  className="hover:text-accent block w-fit py-2 font-medium text-neutral-500 transition duration-300 dark:text-neutral-400"
                 >
                   Github
                   <span className="sr-only"> (opens in new tab)</span>

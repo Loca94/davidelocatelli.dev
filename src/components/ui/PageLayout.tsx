@@ -29,7 +29,7 @@ function PageDescription({
   return (
     <p
       className={cn(
-        'pt-1 leading-snug text-neutral-400 dark:text-neutral-400',
+        'pt-1 leading-snug text-muted',
         className,
       )}
     >

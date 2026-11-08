@@ -166,11 +166,11 @@ function ResourceLinkList({ data }: { data: Resource[] }) {
 
   return (
     <div className="relative flex lg:-mx-4" ref={containerRef}>
-      <FadeInStagger className="flex flex-col divide-y divide-neutral-800">
+      <FadeInStagger className="flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800">
         {data.map((item) => (
           <FadeIn key={item.link}>
             <div
-              className="py-6 lg:px-4 lg:transition-colors dark:lg:hover:bg-neutral-900/70"
+              className="py-6 lg:px-4 lg:transition-colors lg:hover:bg-neutral-50 dark:lg:hover:bg-neutral-900/70"
               onMouseEnter={(e) => handleMouseEnter(e, item)}
               onMouseLeave={handleMouseLeave}
             >
@@ -182,10 +182,10 @@ function ResourceLinkList({ data }: { data: Resource[] }) {
               >
                 <div className="flex items-center font-medium text-neutral-700 transition duration-300 group-hover:text-neutral-900 dark:text-neutral-300 dark:group-hover:text-neutral-100">
                   {item.title}
-                  <ArrowUpRightMiniIcon className="ml-1 inline-block h-4 w-4 text-neutral-500 transition-all duration-300 dark:group-hover:ml-2 dark:group-hover:text-emerald-500" />
+                  <ArrowUpRightMiniIcon className="ml-1 inline-block h-4 w-4 text-neutral-500 transition-all duration-300 group-hover:ml-2 group-hover:text-accent" />
                 </div>
 
-                <p className="text-neutral-400 transition duration-300 dark:text-neutral-400 dark:group-hover:text-neutral-300">
+                <p className="text-muted transition duration-300 group-hover:text-neutral-800 dark:group-hover:text-neutral-300">
                   {item.description}
                 </p>
                 <span className="sr-only"> (opens in new tab)</span>

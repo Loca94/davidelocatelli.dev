@@ -204,7 +204,7 @@ const StackingWebsites = ({
             key={card.id}
             initial={false}
             className={cn(
-              'absolute flex h-40 w-full max-w-80 origin-top flex-col overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-lg shadow-emerald-950/10 transition-[translate,background-color,border-color] duration-300 sm:max-w-lg dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/40',
+              'absolute flex h-40 w-full max-w-80 origin-top flex-col overflow-hidden rounded-sm border border-neutral-800 bg-white shadow-lg shadow-neutral-950/15 transition-[translate,background-color,border-color] duration-300 sm:max-w-lg dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/40',
               LIFT_CLASSES[index],
             )}
             style={{
@@ -243,7 +243,7 @@ const StackingWebsites = ({
 
             {/* Veil in the panel's color, so cards recede with depth */}
             <motion.div
-              className="pointer-events-none absolute inset-0 bg-emerald-100 dark:bg-neutral-950"
+              className="bg-nord-frost-blue pointer-events-none absolute inset-0 dark:bg-neutral-950"
               initial={false}
               animate={{
                 opacity: isDealt ? [0, 0, backVeil, backVeil] : index * 0.3,

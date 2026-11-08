@@ -92,7 +92,7 @@ const Reel = ({
   ];
 
   return (
-    <div className="relative m-1.5 h-32 w-16 overflow-hidden rounded-lg border-2 border-neutral-600/50 bg-neutral-950 md:m-3">
+    <div className="bg-page relative m-1.5 h-32 w-16 overflow-hidden rounded-lg border-2 border-neutral-900 md:m-3 dark:border-neutral-600/50">
       <motion.div
         className="absolute inset-x-0 top-1/2 -mt-8 flex flex-col will-change-transform"
         style={{ y, filter }}
@@ -104,13 +104,13 @@ const Reel = ({
             <div key={index} className="flex h-16 items-center justify-center">
               <Icon
                 className={cn(
-                  'size-8 text-neutral-300 transition-[color,scale] duration-300',
+                  'size-8 text-neutral-600 transition-[color,scale] duration-300 dark:text-neutral-300',
                   isLit &&
                     index === landedRow + 1 &&
-                    'scale-110 text-emerald-400',
+                    'scale-110 text-emerald-700 dark:text-emerald-400',
                   // Reduced motion never spins, so the first row is the result.
                   index === 1 &&
-                    'motion-reduce:scale-110 motion-reduce:text-emerald-400',
+                    'motion-reduce:scale-110 motion-reduce:text-emerald-700 dark:motion-reduce:text-emerald-400',
                 )}
               />
             </div>
@@ -119,8 +119,8 @@ const Reel = ({
       </motion.div>
 
       {/* Top and Bottom gradient overlay */}
-      <div className="pointer-events-none absolute top-0 right-0 left-0 z-10 h-8 bg-linear-to-b from-white to-transparent dark:from-neutral-950" />
-      <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-8 bg-linear-to-t from-white to-transparent dark:from-neutral-950" />
+      <div className="from-page pointer-events-none absolute top-0 right-0 left-0 z-10 h-8 bg-linear-to-b to-transparent" />
+      <div className="from-page pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-8 bg-linear-to-t to-transparent" />
     </div>
   );
 };

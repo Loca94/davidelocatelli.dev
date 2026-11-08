@@ -29,9 +29,9 @@ function IconCard({ icon, title }: { icon: JSX.Element; title: string }) {
   return (
     <Card
       topGradient
-      className="text-neutral-700 transition-colors duration-300 dark:text-neutral-300 dark:group-hover:border-neutral-500 dark:group-hover:text-neutral-100"
+      className="text-neutral-700 transition-colors duration-300 group-hover:border-neutral-400 group-hover:text-neutral-900 dark:text-neutral-300 dark:group-hover:border-neutral-500 dark:group-hover:text-neutral-100"
     >
-      <CardHeader className="space-y-3 rounded-lg py-4 transition-colors duration-300 select-none dark:bg-neutral-800/10 dark:group-hover:bg-neutral-700/20">
+      <CardHeader className="space-y-3 rounded-lg py-4 transition-colors duration-300 select-none group-hover:bg-neutral-50 dark:bg-neutral-800/10 dark:group-hover:bg-neutral-700/20">
         {icon}
         <span className="text-center text-sm md:text-base">{title}</span>
       </CardHeader>
