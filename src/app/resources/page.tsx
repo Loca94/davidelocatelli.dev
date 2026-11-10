@@ -44,8 +44,8 @@ export default function ResourcesPage() {
         <div className="grid gap-x-6 gap-y-12">
           <FadeIn>
             <Link href="/resources/icons" className="group">
-              <div className="bg-nord-frost-teal relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-lg border border-transparent transition duration-300 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
-                <DotPattern className="hidden mask-[radial-gradient(250px_circle_at_center,transparent,transparent,white)] opacity-50 dark:block" />
+              <div className="bg-nord-frost-teal dark:border-nord-frost-teal/25 dark:bg-nord-frost-teal/12 relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-lg border border-transparent transition duration-300 sm:h-48 sm:max-w-xl">
+                <DotPattern className="hidden mask-[radial-gradient(250px_circle_at_center,transparent,transparent,white)] opacity-30 dark:block" />
                 <SlotMachineIcons reels={reels} />
               </div>
               <div>
@@ -61,8 +61,8 @@ export default function ResourcesPage() {
 
           <FadeIn>
             <Link href="/resources/websites" className="group">
-              <div className="bg-nord-frost-blue relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] justify-center overflow-hidden rounded-lg border border-transparent px-4 py-8 sm:h-48 sm:max-w-xl dark:border-neutral-700 dark:bg-neutral-900/30">
-                <DotPattern className="hidden mask-[linear-gradient(to_bottom,white,transparent,transparent)] opacity-50 dark:block" />
+              <div className="bg-nord-frost-blue dark:border-nord-frost-blue/25 dark:bg-nord-frost-blue/12 relative mb-3 flex h-40 w-full max-w-[calc(100vw-3rem)] justify-center overflow-hidden rounded-lg border border-transparent px-4 py-8 sm:h-48 sm:max-w-xl">
+                <DotPattern className="hidden mask-[linear-gradient(to_bottom,white,transparent,transparent)] opacity-30 dark:block" />
                 <StackingWebsites />
               </div>
               <div>

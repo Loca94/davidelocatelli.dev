@@ -23,8 +23,8 @@ export function AnimatedBtnBorder({
       >
         {children}
       </div>
-      {/* Soft bloom so the colours read on the light page */}
-      <div className="animated-border absolute -inset-1.5 z-0 rounded-[inherit] opacity-90 blur-md dark:hidden" />
+      {/* Soft bloom so the aurora colours read on both themes */}
+      <div className="animated-border animated-border-bloom pointer-events-none absolute z-0 rounded-[inherit]" />
       <div className="animated-border absolute inset-0 z-0 rounded-[inherit] blur-[2px]" />
       <div className="animated-border-highlight absolute inset-0 z-0 rounded-[inherit] opacity-0 blur-[2px] transition-opacity duration-1000 group-hover:opacity-100 group-focus-visible:opacity-100" />
       <div className="absolute inset-0.5 z-1 flex-none rounded-full bg-neutral-950" />

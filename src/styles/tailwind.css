@@ -2,7 +2,7 @@
 
 @config '../../tailwind.config.ts';
 
-/* Nord palette: https://www.nordtheme.com/docs/colors-and-palettes */
+/* Nord palette inspiration */
 @theme {
   --color-nord-frost-teal: #8fbcbb;
   --color-nord-frost-cyan: #88c0d0;
@@ -61,6 +61,11 @@
     --accent: var(--color-emerald-500);
   }
 
+  /* Paint the page colour on the root */
+  html {
+    background-color: var(--page);
+  }
+
   *,
   ::after,
   ::before,
@@ -108,7 +113,6 @@
 }
 
 .animated-border {
-  /* Light: an aurora tail of Nord purple, blue and cyan running into emerald */
   background: conic-gradient(
     from var(--border-angle),
     #88c0d0,
@@ -122,14 +126,20 @@
   animation: border-spin 4s linear infinite;
 }
 
-.dark .animated-border {
-  background: conic-gradient(
-    from var(--border-angle),
-    #fff,
-    transparent 60deg,
-    transparent 300deg,
-    #fff
-  );
+/*
+  Safari repaints only an animating element's own box, not the area its blur
+  spreads into, which left a visible rectangle around the glow. The box is
+  grown by 36px (three times the blur) so it holds the whole blur, and the
+  gradient is painted only inside the padding, 6px around the button.
+*/
+.animated-border-bloom {
+  inset: -42px;
+  padding: 36px;
+  background-clip: content-box;
+  filter: blur(var(--blur-md)) opacity(0.9);
+}
+.dark .animated-border-bloom {
+  filter: blur(var(--blur-md)) opacity(0.5);
 }
 
 .animated-border-highlight {

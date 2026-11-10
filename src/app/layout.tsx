@@ -45,7 +45,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${GeistSans.className} h-full bg-page pb-24 text-neutral-900 antialiased selection:bg-emerald-300 selection:text-emerald-900 dark:text-neutral-100 dark:selection:bg-emerald-800 dark:selection:text-emerald-50`}
+        className={`${GeistSans.className} h-full pb-24 text-neutral-900 antialiased selection:bg-emerald-300 selection:text-emerald-900 dark:text-neutral-100 dark:selection:bg-emerald-800 dark:selection:text-emerald-50`}
       >
         <Header />
         <main>{children}</main>

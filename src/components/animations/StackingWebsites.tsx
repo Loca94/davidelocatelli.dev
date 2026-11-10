@@ -204,7 +204,7 @@ const StackingWebsites = ({
             key={card.id}
             initial={false}
             className={cn(
-              'absolute flex h-40 w-full max-w-80 origin-top flex-col overflow-hidden rounded-sm border border-neutral-800 bg-white shadow-lg shadow-neutral-950/15 transition-[translate,background-color,border-color] duration-300 sm:max-w-lg dark:border-neutral-700 dark:bg-neutral-900 dark:shadow-black/40',
+              'dark:border-nord-frost-blue/45 absolute flex h-40 w-full max-w-80 origin-top flex-col overflow-hidden rounded-sm border border-neutral-800 bg-white shadow-lg shadow-neutral-950/15 transition-[translate,background-color,border-color] duration-300 sm:max-w-lg dark:bg-neutral-900 dark:shadow-black/40',
               LIFT_CLASSES[index],
             )}
             style={{

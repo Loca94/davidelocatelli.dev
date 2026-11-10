@@ -92,7 +92,7 @@ const Reel = ({
   ];
 
   return (
-    <div className="bg-page relative m-1.5 h-32 w-16 overflow-hidden rounded-lg border-2 border-neutral-900 md:m-3 dark:border-neutral-600/50">
+    <div className="bg-page dark:border-nord-frost-cyan/45 relative m-1.5 h-32 w-16 overflow-hidden rounded-lg border-2 border-neutral-900 md:m-3">
       <motion.div
         className="absolute inset-x-0 top-1/2 -mt-8 flex flex-col will-change-transform"
         style={{ y, filter }}
