@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { pageMetadata } from '@/lib/site';
 import { FadeIn, FadeInStagger } from '@/components/animations/FadeIn';
 import Container from '@/components/Container';
-import { TriangleIcon } from '@/components/Icons';
 import { LetsTalkButton } from '@/components/animations/AnimatedBtnBorder';
 
 export const metadata: Metadata = pageMetadata({
@@ -20,19 +19,26 @@ function Highlight({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function About() {
-  const recentTechnologies = [
-    'Angular',
-    'Svelte',
-    'React',
-    'Tailwind CSS',
-    'Node.js',
-    'Spring Boot',
-    'TypeScript',
-    'Docker',
-    'Three.js',
-  ];
+const technologies = [
+  {
+    context: 'At Accenture',
+    names: [
+      'Angular',
+      'Svelte',
+      'TypeScript',
+      'Tailwind CSS',
+      'Three.js',
+      'Spring Boot',
+      'Docker',
+    ],
+  },
+  {
+    context: 'Independent projects',
+    names: ['SvelteKit', 'React', 'Node.js'],
+  },
+];
 
+export default function About() {
   return (
     <FadeInStagger>
       <Container>
@@ -82,20 +88,28 @@ export default function About() {
           </div>
 
           <FadeIn className="text-neutral-600 dark:text-neutral-400">
-            <p className="mb-2 text-base leading-relaxed">
+            <p className="mb-4 text-base leading-relaxed">
               Here are a few technologies I’ve been working with recently:
             </p>
-            <ul className="grid grid-cols-2 gap-y-1.5 sm:grid-cols-3">
-              {recentTechnologies.map((tech) => (
-                <li
-                  key={tech}
-                  className="flex items-center space-x-2 text-base"
+            <dl className="divide-y divide-neutral-300 border-y border-neutral-300 text-base leading-relaxed dark:divide-neutral-800 dark:border-neutral-800">
+              {technologies.map(({ context, names }) => (
+                <div
+                  key={context}
+                  className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[10.5rem_1fr]"
                 >
-                  <TriangleIcon className="shadow-svg h-3 w-3 rotate-90 text-emerald-500 dark:text-emerald-500" />
-                  <span className="leading-relaxed">{tech}</span>
-                </li>
+                  <dt>{context}</dt>
+                  <dd>
+                    <ul className="flex flex-wrap gap-x-5 gap-y-0.5">
+                      {names.map((name) => (
+                        <li key={name}>
+                          <Highlight>{name}</Highlight>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </FadeIn>
 
           <FadeIn>
