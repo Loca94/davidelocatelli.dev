@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+@plugin '@tailwindcss/typography';
 @config '../../tailwind.config.ts';
 
 /* Nord palette inspiration */
@@ -52,6 +53,8 @@
     --page: #eceff4;
     --muted: var(--color-neutral-600);
     --accent: var(--color-emerald-700);
+    --prose-strong: var(--color-neutral-900);
+    --prose-line: var(--color-neutral-300);
   }
 
   .dark {
@@ -59,6 +62,8 @@
     --page: var(--color-neutral-950);
     --muted: var(--color-neutral-400);
     --accent: var(--color-emerald-500);
+    --prose-strong: var(--color-neutral-200);
+    --prose-line: var(--color-neutral-800);
   }
 
   /* Paint the page colour on the root */
@@ -228,6 +233,44 @@
   @media (prefers-reduced-motion: reduce) {
     translate: none;
   }
+}
+
+/*
+  MDX content (`Prose`). The variables follow the theme by themselves, so
+  `dark:prose-invert` isn't needed.
+*/
+@utility prose {
+  --tw-prose-body: var(--muted);
+  --tw-prose-headings: var(--prose-strong);
+  --tw-prose-bold: var(--prose-strong);
+  --tw-prose-links: var(--prose-strong);
+  --tw-prose-code: var(--prose-strong);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-hr: var(--prose-line);
+  --tw-prose-quote-borders: var(--prose-line);
+  --tw-prose-th-borders: var(--prose-line);
+  --tw-prose-td-borders: var(--prose-line);
+}
+
+/* Code blocks: Shiki writes both themes' colours as variables */
+.prose .shiki {
+  border: 1px solid var(--prose-line);
+  border-radius: var(--radius-xl);
+  background-color: var(--shiki-light-bg);
+}
+.prose .shiki,
+.prose .shiki span {
+  color: var(--shiki-light);
+}
+.dark .prose .shiki {
+  background-color: var(--shiki-dark-bg);
+}
+.dark .prose .shiki,
+.dark .prose .shiki span {
+  color: var(--shiki-dark);
 }
 
 /* Pages with a breadcrumb (`PageBreadcrumb`) sit closer to the top */

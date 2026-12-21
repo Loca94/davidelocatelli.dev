@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import createMDX from '@next/mdx';
+
 const isDev = process.env.NODE_ENV === 'development';
 
 // No nonces: they would force every page to render dynamically.
@@ -67,4 +70,24 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// Turbopack needs plugins by name or path: it can't receive functions.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ['remark-gfm'],
+    rehypePlugins: [
+      'rehype-slug',
+      fileURLToPath(
+        new URL('./src/lib/mdx-plugins/rehype-headings.mjs', import.meta.url),
+      ),
+      [
+        '@shikijs/rehype',
+        {
+          themes: { light: 'github-light', dark: 'poimandres' },
+          defaultColor: false,
+        },
+      ],
+    ],
+  },
+});
+
+export default withMDX(nextConfig);
