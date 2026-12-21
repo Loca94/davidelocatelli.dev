@@ -13,3 +13,5 @@ export type Metadata = {
 };
 
 export type ResourceWithPreview = Resource & { preview: Metadata | null };
+
+export type Heading = { level: number; text: string; id: string };
