@@ -11,3 +11,5 @@ export type Metadata = {
   image: string;
   link: string;
 };
+
+export type ResourceWithPreview = Resource & { preview: Metadata | null };

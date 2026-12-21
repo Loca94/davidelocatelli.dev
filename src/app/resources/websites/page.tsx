@@ -6,6 +6,7 @@ import { FadeInStagger, FadeIn } from '@/components/animations/FadeIn';
 import { PageDescription, PageTitle } from '@/components/ui/PageLayout';
 import websites from '@/data/resources/websites.json';
 import { ResourceLinkList } from '@/components/ResourceLink';
+import { withPreviews } from '@/lib/previews';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Websites - Resources',
@@ -13,7 +14,9 @@ export const metadata: Metadata = pageMetadata({
   path: '/resources/websites',
 });
 
-export default function WebsitesPage() {
+export default async function WebsitesPage() {
+  const resources = await withPreviews(websites);
+
   return (
     <>
       <PageBreadcrumb
@@ -37,7 +40,7 @@ export default function WebsitesPage() {
               </FadeIn>
             </div>
 
-            <ResourceLinkList data={websites} />
+            <ResourceLinkList data={resources} />
           </div>
         </Container>
       </FadeInStagger>

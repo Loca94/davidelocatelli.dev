@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Container from '@/components/Container';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { ResourceLinkList } from '@/components/ResourceLink';
+import { withPreviews } from '@/lib/previews';
 import { FadeInStagger, FadeIn } from '@/components/animations/FadeIn';
 import { PageDescription, PageTitle } from '@/components/ui/PageLayout';
 import learning from '@/data/resources/learning.json';
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
   robots: { index: false }, // TODO: Remove once the page is finished
 };
 
-export default function LearningPage() {
+export default async function LearningPage() {
+  const resources = await withPreviews(learning);
+
   return (
     <>
       <PageBreadcrumb
@@ -36,7 +39,7 @@ export default function LearningPage() {
             </div>
 
             {/* Project Cards */}
-            <ResourceLinkList data={learning} />
+            <ResourceLinkList data={resources} />
           </div>
         </Container>
       </FadeInStagger>

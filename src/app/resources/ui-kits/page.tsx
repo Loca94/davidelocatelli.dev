@@ -4,6 +4,7 @@ import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { FadeInStagger, FadeIn } from '@/components/animations/FadeIn';
 import { PageDescription, PageTitle } from '@/components/ui/PageLayout';
 import { ResourceLinkList } from '@/components/ResourceLink';
+import { withPreviews } from '@/lib/previews';
 import uiKits from '@/data/resources/ui-kits.json';
 
 export const metadata: Metadata = {
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
   robots: { index: false }, // TODO: Remove once the page is finished
 };
 
-export default function UIKitPage() {
+export default async function UIKitPage() {
+  const resources = await withPreviews(uiKits);
+
   return (
     <>
       <PageBreadcrumb
@@ -33,7 +36,7 @@ export default function UIKitPage() {
               </FadeIn>
             </div>
 
-            <ResourceLinkList data={uiKits} />
+            <ResourceLinkList data={resources} />
           </div>
         </Container>
       </FadeInStagger>
