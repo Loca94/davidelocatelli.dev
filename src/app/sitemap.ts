@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { getProjects } from '@/lib/projects';
 import { SITE_URL } from '@/lib/site';
 
 // `lastModified` is omitted on purpose: a build timestamp would mark every
@@ -12,6 +13,12 @@ const routes = [
   '/resources/websites',
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({ url: `${SITE_URL}${route}` }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projectRoutes = (await getProjects()).map(
+    ({ slug }) => `/projects/${slug}`,
+  );
+
+  return [...routes, ...projectRoutes].map((route) => ({
+    url: `${SITE_URL}${route}`,
+  }));
 }

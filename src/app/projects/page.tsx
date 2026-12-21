@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
 import Container from '@/components/Container';
 import { FadeInStagger, FadeIn } from '@/components/animations/FadeIn';
-import { ArrowUpRightMiniIcon, LockKeyIcon } from '@/components/Icons';
+import { ArrowUpRightMiniIcon } from '@/components/Icons';
 import { PageDescription, PageTitle } from '@/components/ui/PageLayout';
 import { getProjects, type Project } from '@/lib/projects';
 import {
@@ -12,7 +13,6 @@ import {
   CardTitle,
 } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { cn } from '@/lib/utils';
 import { TechBadge } from '@/components/TechBadge';
 
 export const metadata: Metadata = pageMetadata({
@@ -22,50 +22,27 @@ export const metadata: Metadata = pageMetadata({
 });
 
 function ProjectCard({ project }: { project: Project }) {
-  const { title, description, year, link, tags } = project;
-  const Icon = link ? ArrowUpRightMiniIcon : LockKeyIcon;
-
-  const card = (
-    <Card className="transition-colors group-hover:border-neutral-400">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle>{title}</CardTitle>
-          <Icon
-            className={cn(
-              'size-5 text-neutral-700 transition dark:group-hover:text-neutral-100 dark:group-focus:text-neutral-100',
-              link && 'group-hover:rotate-45 group-focus:rotate-45',
-            )}
-          />
-        </div>
-        <CardDescription className="mt-3">{description}</CardDescription>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Badge variant="outline">{year}</Badge>
-          {tags.map((tag) => (
-            <TechBadge key={tag} tag={tag} />
-          ))}
-        </div>
-      </CardHeader>
-    </Card>
-  );
-
-  if (!link) {
-    return (
-      <div className="group rounded-xl" tabIndex={0}>
-        {card}
-      </div>
-    );
-  }
+  const { slug, title, description, year, tags } = project;
 
   return (
-    <a
-      className="group block rounded-xl"
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {card}
-      <span className="sr-only"> (opens in new tab)</span>
-    </a>
+    <Link className="group block rounded-xl" href={`/projects/${slug}`}>
+      <Card className="transition-colors group-hover:border-neutral-400">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>{title}</CardTitle>
+            {/* Rotated to point right: the card opens a page of this site */}
+            <ArrowUpRightMiniIcon className="size-5 rotate-45 text-neutral-700 transition group-hover:translate-x-1 group-focus:translate-x-1 dark:group-hover:text-neutral-100 dark:group-focus:text-neutral-100" />
+          </div>
+          <CardDescription className="mt-3">{description}</CardDescription>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Badge variant="outline">{year}</Badge>
+            {tags.map((tag) => (
+              <TechBadge key={tag} tag={tag} />
+            ))}
+          </div>
+        </CardHeader>
+      </Card>
+    </Link>
   );
 }
 
