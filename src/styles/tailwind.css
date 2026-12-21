@@ -156,6 +156,80 @@
   }
 }
 
+/*
+  Icon cards. Needs a `.group` link as parent, which drives hover and focus.
+  Light: a pale ice surface that lifts, with a frost halo and a blue shadow.
+  Dark: stays flat and switches on in frost cyan.
+  Both light up the card's `topGradient` hairline.
+*/
+.ice-card {
+  --ice-edge: #5e9fb5;
+
+  position: relative;
+  border-color: #dde2ea;
+  background-color: #f4f6f9;
+  color: var(--color-neutral-700);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  transition-property:
+    translate, color, background-color, border-color, box-shadow;
+  transition-duration: 300ms;
+}
+.ice-card::before {
+  top: -1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ice-edge),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 300ms;
+}
+.dark .ice-card {
+  --ice-edge: var(--color-nord-frost-cyan);
+
+  border-color: var(--color-neutral-800);
+  background-color: #0d0d0d;
+  color: var(--color-neutral-300);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .group:hover .ice-card {
+    @apply ice-card-active;
+  }
+}
+.group:focus-visible .ice-card {
+  @apply ice-card-active;
+}
+
+@utility ice-card-active {
+  translate: 0 -2px;
+  border-color: rgb(136 192 208 / 0.9);
+  background-color: #fbfcfd;
+  color: #33688a;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 4px rgb(136 192 208 / 0.18),
+    0 14px 30px -16px rgb(94 129 172 / 0.6);
+
+  &::before {
+    opacity: 1;
+  }
+
+  .dark & {
+    translate: none;
+    border-color: rgb(136 192 208 / 0.5);
+    background-color: #101313;
+    color: var(--color-nord-frost-cyan);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
+}
+
 /* Pages with a breadcrumb (`PageBreadcrumb`) sit closer to the top */
 body:has([data-breadcrumb]) .site-header > div {
   padding-top: --spacing(16);

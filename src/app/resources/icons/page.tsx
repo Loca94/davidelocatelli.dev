@@ -27,11 +27,8 @@ export const metadata: Metadata = pageMetadata({
 
 function IconCard({ icon, title }: { icon: JSX.Element; title: string }) {
   return (
-    <Card
-      topGradient
-      className="text-neutral-700 transition-colors duration-300 group-hover:border-neutral-400 group-hover:text-neutral-900 dark:text-neutral-300 dark:group-hover:border-nord-frost-cyan/50 dark:group-hover:text-nord-frost-cyan"
-    >
-      <CardHeader className="space-y-3 rounded-lg py-4 transition-colors duration-300 select-none group-hover:bg-neutral-50 dark:bg-neutral-800/10 dark:group-hover:bg-nord-frost-cyan/5">
+    <Card topGradient className="ice-card">
+      <CardHeader className="space-y-3 py-4 select-none">
         {icon}
         <span className="text-center text-sm md:text-base">{title}</span>
       </CardHeader>
@@ -78,12 +75,12 @@ export default function IconsPage() {
             <div>
               <div className="grid grid-cols-2 gap-4 md:gap-6">
                 {icons.map((icon) => (
-                  <FadeIn key={icon.title} className="group">
+                  <FadeIn key={icon.title}>
                     <a
                       href={icon.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative"
+                      className="group dark:outline-nord-frost-cyan block rounded-xl outline-offset-4 outline-[#5e81ac] focus-visible:outline-2"
                     >
                       <span className="sr-only">{icon.description}</span>
                       <IconCard
