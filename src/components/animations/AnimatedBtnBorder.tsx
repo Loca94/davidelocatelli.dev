@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/Button';
+import styles from './AnimatedBtnBorder.module.css';
 
-// See `.animated-border` in tailwind.css
 export function AnimatedBtnBorder({
   children,
   className,
@@ -24,9 +24,25 @@ export function AnimatedBtnBorder({
         {children}
       </div>
       {/* Soft bloom so the aurora colours read on both themes */}
-      <div className="animated-border animated-border-bloom pointer-events-none absolute z-0 rounded-[inherit]" />
-      <div className="animated-border absolute inset-0 z-0 rounded-[inherit] blur-[2px]" />
-      <div className="animated-border-highlight absolute inset-0 z-0 rounded-[inherit] opacity-0 blur-[2px] transition-opacity duration-1000 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      <div
+        className={cn(
+          styles.border,
+          styles.bloom,
+          'pointer-events-none absolute z-0 rounded-[inherit]',
+        )}
+      />
+      <div
+        className={cn(
+          styles.border,
+          'absolute inset-0 z-0 rounded-[inherit] blur-[2px]',
+        )}
+      />
+      <div
+        className={cn(
+          styles.highlight,
+          'absolute inset-0 z-0 rounded-[inherit] opacity-0 blur-[2px] transition-opacity duration-1000 group-hover:opacity-100 group-focus-visible:opacity-100',
+        )}
+      />
       <div className="absolute inset-0.5 z-1 flex-none rounded-full bg-neutral-950" />
     </a>
   );

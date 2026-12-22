@@ -1,0 +1,55 @@
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.border {
+  background: conic-gradient(
+    from var(--border-angle),
+    #88c0d0,
+    #10b981 40deg,
+    transparent 90deg,
+    transparent 250deg,
+    #b48ead 290deg,
+    #5e81ac 325deg,
+    #88c0d0
+  );
+  animation: border-spin 4s linear infinite;
+}
+
+/*
+  Safari repaints only an animating element's own box, not the area its blur
+  spreads into, which left a visible rectangle around the glow. The box is
+  grown by 36px (three times the 12px blur) so it holds the whole blur, and
+  the gradient is painted only inside the padding, 6px around the button.
+*/
+.bloom {
+  inset: -42px;
+  padding: 36px;
+  background-clip: content-box;
+  filter: blur(12px) opacity(0.9);
+}
+:global(.dark) .bloom {
+  filter: blur(12px) opacity(0.5);
+}
+
+.highlight {
+  background: radial-gradient(
+    75% 181.16% at 50% 50%,
+    #00bc7d 0%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border {
+    animation: none;
+  }
+}

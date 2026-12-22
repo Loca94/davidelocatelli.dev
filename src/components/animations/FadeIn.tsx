@@ -6,8 +6,8 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './FadeIn.module.css';
 
-// CSS-only entrance animation (see `.fade-in` in tailwind.css).
 // Content is rendered visible in the server HTML and animated by the browser
 // as soon as the stylesheet loads, so it never waits for JS hydration.
 
@@ -31,7 +31,7 @@ export function FadeIn({
 
   return (
     <div
-      className={cn('fade-in', className)}
+      className={cn(styles.fadeIn, className)}
       style={{ '--fade-in-delay': `${delay}ms`, ...style } as CSSProperties}
       {...props}
     />
