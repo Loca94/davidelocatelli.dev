@@ -50,7 +50,7 @@ export function FlipLogo() {
             alt="Davide Locatelli"
             width={48}
             height={48}
-            priority
+            preload
           />
         ) : (
           <Logo className="group h-12 w-12 transition-all duration-300 ease-in-out" />

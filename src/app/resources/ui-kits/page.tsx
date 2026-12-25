@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Container from '@/components/Container';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
 import { FadeInStagger, FadeIn } from '@/components/animations/FadeIn';
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default async function UIKitPage() {
+  // Not finished yet: only reachable with `next dev`, a 404 in production
+  if (process.env.NODE_ENV === 'production') notFound();
+
   const resources = await withPreviews(uiKits);
 
   return (

@@ -44,22 +44,30 @@ function PreviewImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+type CardState = {
+  top: number;
+  visible: boolean;
+  // True when the card was hidden: it then appears in place instead of sliding
+  jump: boolean;
+  // Kept after the pointer leaves, so the card can fade out
+  preview: Metadata | null;
+};
+
+const SLIDE = { type: 'spring', stiffness: 400, damping: 30 } as const;
+
 function MetadataCard({
   metadata,
-  cardPosition,
+  card,
 }: {
   metadata: Metadata;
-  cardPosition: { top: number; visible: boolean };
+  card: CardState;
 }) {
   return (
     <motion.div
       initial={false}
-      animate={{
-        y: cardPosition.top,
-        opacity: cardPosition.visible ? 1 : 0,
-      }}
-      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-      className="hidden lg:absolute lg:top-0 lg:left-full lg:ml-6 lg:block"
+      animate={{ y: card.top, opacity: card.visible ? 1 : 0 }}
+      transition={{ ...SLIDE, y: card.jump ? { duration: 0 } : SLIDE }}
+      className="pointer-events-none hidden xl:absolute xl:top-0 xl:left-full xl:ml-6 xl:block"
     >
       <Card className="w-72 dark:bg-neutral-900/70">
         {metadata.image && (
@@ -86,30 +94,37 @@ function MetadataCard({
 
 function ResourceLinkList({ data }: { data: ResourceWithPreview[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [cardPosition, setCardPosition] = useState({ top: 0, visible: false });
-  const [hoveredItem, setHoveredItem] = useState<ResourceWithPreview | null>(
-    null,
-  );
+  const [card, setCard] = useState<CardState>({
+    top: 0,
+    visible: false,
+    jump: true,
+    preview: null,
+  });
 
   const cardElevationPx = 54;
 
   const handleMouseEnter = useCallback(
     (e: React.MouseEvent, item: ResourceWithPreview) => {
-      const itemTop = (e.target as HTMLElement).getBoundingClientRect().top;
+      const itemTop = e.currentTarget.getBoundingClientRect().top;
       const containerTop =
         containerRef.current?.getBoundingClientRect().top ?? 0;
-      setCardPosition({
-        top: itemTop - containerTop - cardElevationPx,
-        visible: true,
-      });
-      setHoveredItem(item);
+      const { preview } = item;
+      setCard((current) =>
+        preview
+          ? {
+              top: itemTop - containerTop - cardElevationPx,
+              visible: true,
+              jump: !current.visible,
+              preview,
+            }
+          : { ...current, visible: false },
+      );
     },
     [],
   );
 
   const handleMouseLeave = useCallback(() => {
-    setCardPosition((pos) => ({ ...pos, visible: false }));
-    setHoveredItem(null);
+    setCard((current) => ({ ...current, visible: false }));
   }, []);
 
   return (
@@ -144,12 +159,7 @@ function ResourceLinkList({ data }: { data: ResourceWithPreview[] }) {
       </FadeInStagger>
 
       {/* Floating Card */}
-      {hoveredItem?.preview && (
-        <MetadataCard
-          metadata={hoveredItem.preview}
-          cardPosition={cardPosition}
-        />
-      )}
+      {card.preview && <MetadataCard metadata={card.preview} card={card} />}
     </div>
   );
 }

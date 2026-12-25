@@ -1,7 +1,17 @@
 @import 'tailwindcss';
 
 @plugin '@tailwindcss/typography';
-@config '../../tailwind.config.ts';
+
+/* Dark mode follows the `.dark` class set by `ThemeToggle`, not the OS */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Gradient stops in the site logo (`Logo`) */
+@utility stop-color-gray {
+  stop-color: #525252;
+}
+@utility stop-color-emerald {
+  stop-color: #10b981;
+}
 
 /* Nord palette inspiration */
 @theme {

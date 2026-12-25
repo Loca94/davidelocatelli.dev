@@ -3,7 +3,7 @@
 import { useLayoutEffect } from 'react';
 import { MoonIcon, SunIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/Button';
-import { THEME_STORAGE_KEY } from '@/lib/theme';
+import { THEME_STORAGE_KEY, syncThemeColor } from '@/lib/theme';
 
 const systemTheme = () => matchMedia('(prefers-color-scheme: dark)');
 
@@ -17,15 +17,16 @@ function readStoredTheme() {
 
 function applyTheme() {
   const stored = readStoredTheme();
-  document.documentElement.classList.toggle(
-    'dark',
-    stored === 'dark' || (stored !== 'light' && systemTheme().matches),
-  );
+  const isDark =
+    stored === 'dark' || (stored !== 'light' && systemTheme().matches);
+  document.documentElement.classList.toggle('dark', isDark);
+  syncThemeColor(isDark);
 }
 
 function toggleTheme() {
   const isDark = !document.documentElement.classList.contains('dark');
   document.documentElement.classList.toggle('dark', isDark);
+  syncThemeColor(isDark);
 
   try {
     // Choosing the OS theme clears the override, so the site follows the OS again.

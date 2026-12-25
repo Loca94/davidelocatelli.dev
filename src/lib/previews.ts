@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import { unstable_cache } from 'next/cache';
 import type { Metadata, Resource, ResourceWithPreview } from '@/lib/types';
 
 const FETCH_TIMEOUT_MS = 4000;
@@ -16,18 +17,27 @@ export function withPreviews(
   return Promise.all(
     resources.map(async (resource) => ({
       ...resource,
-      preview: await getPreview(resource.link),
+      preview: await getCachedPreview(resource.link),
     })),
   );
 }
+
+// Only the parsed preview is cached, not the page it comes from: some home
+// pages are over the 2MB limit of Next.js' cache and would be refetched.
+const getCachedPreview = unstable_cache(getPreview, ['link-preview'], {
+  revalidate: ONE_DAY_SECONDS,
+});
 
 // Returns null when a site can't be read, so it never fails the build
 async function getPreview(url: string): Promise<Metadata | null> {
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'MetadataBot/1.0' },
+      headers: {
+        'User-Agent': 'MetadataBot/1.0',
+        'Accept-Language': 'en-US,en;q=0.9', // For websites that translate their pages
+      },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      next: { revalidate: ONE_DAY_SECONDS },
+      cache: 'no-store',
     });
     if (!res.ok || !res.headers.get('content-type')?.includes('text/html')) {
       return null;

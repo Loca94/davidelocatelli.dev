@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import Header from '@/components/Header';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { themeInitScript } from '@/lib/theme';
+import { THEME_COLORS, themeInitScript } from '@/lib/theme';
 
 const description =
   "I'm Davide Locatelli, a full-stack Senior Developer based in Italy, building accessible and inclusive web products at Accenture.";
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eceff4' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
   ],
 };
 
