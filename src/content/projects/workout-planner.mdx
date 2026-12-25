@@ -1,0 +1,122 @@
+import { Screens } from '@/components/workout-planner/Screens';
+import { TimelineChart } from '@/components/workout-planner/TimelineChart';
+import { TimerCover } from '@/components/workout-planner/TimerCover';
+import { amrap, emom, tabata } from '@/components/workout-planner/workouts';
+import builderLight from './workout-planner/builder-light.webp';
+import builderDark from './workout-planner/builder-dark.webp';
+import exerciseLight from './workout-planner/exercise-light.webp';
+import exerciseDark from './workout-planner/exercise-dark.webp';
+import homeLight from './workout-planner/home-light.webp';
+import homeDark from './workout-planner/home-dark.webp';
+import sessionLight from './workout-planner/session-light.webp';
+import sessionDark from './workout-planner/session-dark.webp';
+
+export const project = {
+  title: 'Workout Planner',
+  description:
+    'An interval timer and training log for kettlebell and mobility workouts at home. It installs like an app, works offline and keeps all its data on the device.',
+  year: '2026',
+  tags: ['SvelteKit', 'Tailwind CSS', 'PWA', 'IndexedDB', 'Web Audio'],
+  cover: TimerCover,
+  draft: true,
+};
+
+## The idea
+
+Workout Planner is an app for training at home with a kettlebell. You plan a workout, run it with a timer you can read from a couple of metres away, and keep a record of how it went.
+
+It's a personal project and it's still in progress, so this page only covers what already works.
+
+## Three kinds of workout
+
+Interval training comes in different formats, and each one shares out the time in its own way.
+
+### EMOM
+
+Every minute on the minute. An exercise starts with each new minute, and whatever is left of that minute is rest.
+
+<TimelineChart timeline={emom} className="my-8" />
+
+### AMRAP
+
+As many rounds as possible. You repeat a list of exercises until the time runs out, and tap a big button at the end of each round. This is a 20-minute workout, with six rounds and 18 reps of a seventh.
+
+<TimelineChart timeline={amrap} className="my-8" />
+
+### Intervals
+
+Work and rest take turns. This is a Tabata: 20 seconds of work and 10 of rest, eight times. Holds, like a plank or a stretch, can be timed on each side.
+
+<TimelineChart timeline={tabata} className="my-8" />
+
+## The timer
+
+Browsers slow down the pages you're not looking at, and a phone that locks its screen stops them. A timer that counts the seconds would fall behind, so this one doesn't count. It lays out the whole workout before the start, remembers when you pressed the button, and works out where you are from the clock:
+
+```ts
+const clock = finishedAt ?? pausedAt ?? now;
+const active = clock - startedAt - pausedTotalMs;
+const elapsed = active + skipOffsetMs;
+```
+
+The timer at the top of this page works the same way. Start it, open another tab for a while, and it will be right when you come back.
+
+The beeps are scheduled two seconds ahead on the browser's audio clock, so they're on time even when the page is busy. The whole screen also flashes when an exercise starts, because the silent switch on an iPhone mutes the beeps.
+
+## Planning a workout
+
+The app comes with 41 exercises, from kettlebell swings to hip stretches. Each one has instructions, tips and mistakes to avoid, and you can edit them or add your own.
+
+You build a workout by putting exercises in order, with their reps or seconds and the weight to use. The timeline and the total update as you go. So does the list of muscles you're training, along with the ones you've left out.
+
+<Screens
+  caption="Building a workout, and the page of an exercise."
+  screens={[
+    {
+      light: builderLight,
+      dark: builderDark,
+      alt: 'Workout builder: an EMOM with nine intervals of 60 seconds, its timeline and its list of exercises',
+    },
+    {
+      light: exerciseLight,
+      dark: exerciseDark,
+      alt: 'Page of the halo exercise, with the muscles it trains, how to do it, tips and mistakes to avoid',
+    },
+  ]}
+/>
+
+## Looking back
+
+A workout is saved as soon as it ends. You can add how hard it was, some notes, and the weights you really used. The home page turns it all into a graph of the days you've trained.
+
+<Screens
+  caption="The home page and a finished workout, with sample data."
+  screens={[
+    {
+      light: homeLight,
+      dark: homeDark,
+      alt: 'Home page: four sessions and 37 minutes this week, above a graph of the last three months',
+    },
+    {
+      light: sessionLight,
+      dark: sessionDark,
+      alt: 'A finished 20-minute AMRAP: six rounds and 18 reps, the exercises and how long each round took',
+    },
+  ]}
+/>
+
+## Your data
+
+There's no account, and nothing is sent to a server: everything is stored in the browser. Saving is instant, and once you've opened the app it works without a connection. You can add it to your home screen like any other app.
+
+The workout in progress is saved too, every few seconds. If the phone reloads the page halfway through, you can pick up where you left off. And a new version of the app never interrupts a workout: it waits for you to finish.
+
+The downside is that your data lives on one device, so you can export it all to a file and import it on another.
+
+## How it's built
+
+The app is made with SvelteKit and TypeScript. Dexie looks after the database in the browser, Zod checks exercises and workouts before they're saved, and a service worker keeps the app available offline.
+
+The code is split into layers, and a lint rule stops them from depending on each other the wrong way round. The timer, for example, knows nothing about the screen, so it can be tested with plain numbers. There are more than 370 unit tests, and Playwright goes through the app in a real browser, including starting a workout with no connection.
+
+The code is [on GitHub](https://github.com/Loca94/workout-tracker-planner).

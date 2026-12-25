@@ -42,6 +42,10 @@ src/
 
 Create `src/content/projects/<slug>.mdx`. It's served at `/projects/<slug>` and listed on `/projects` automatically. The file exports a `project` object with its details (`title`, `description`, `year`, `tags`, `cover` and an optional `link`) followed by the page's content.
 
+`cover` is either a screenshot, shown in an animated browser window, or a component made for that project.
+
 ### Unfinished pages
 
 `/resources/learning` and `/resources/ui-kits` aren't finished: they work with `pnpm dev` and return a 404 in production.
+
+Projects can be hidden in the same way: with `draft: true`, a page is a 404 in production and it's left out of the project list and the sitemap.

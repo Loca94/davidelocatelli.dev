@@ -1,5 +1,6 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
+import type { ComponentType } from 'react';
 import type { MDXContent } from 'mdx/types';
 import type { StaticImageData } from 'next/image';
 import type { Heading } from '@/lib/types';
@@ -11,7 +12,9 @@ type ProjectDetails = {
   year: string;
   link?: string; // Left out when there's no public site
   tags: string[];
-  cover: { image: StaticImageData; alt: string }; // Shown in the header's browser window
+  // A screenshot for the header's browser window, or the project's own cover
+  cover: { image: StaticImageData; alt: string } | ComponentType;
+  draft?: boolean; // Only reachable with `next dev`, a 404 in production
 };
 
 export type Project = ProjectDetails & { slug: string };
@@ -35,7 +38,7 @@ export async function getProject(slug: string) {
   return { project: { slug, ...project }, Content, headings };
 }
 
-/** Every project, most recent first. */
+/** Every project, most recent first. Drafts are left out in production. */
 export async function getProjects(): Promise<Project[]> {
   const files = await readdir(PROJECTS_DIR);
   const projects = await Promise.all(
@@ -44,7 +47,9 @@ export async function getProjects(): Promise<Project[]> {
       .map(async (file) => (await getProject(file.slice(0, -4))).project),
   );
 
-  return projects.sort(
-    (a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title),
-  );
+  return projects
+    .filter(({ draft }) => !draft || process.env.NODE_ENV !== 'production')
+    .sort(
+      (a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title),
+    );
 }

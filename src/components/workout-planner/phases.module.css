@@ -1,0 +1,37 @@
+/*
+  The app's own colours, for its light and dark themes: `--phase` for the
+  surface and `--ink` for what's written on it.
+*/
+.prep {
+  --phase: #ffb667;
+  --ink: #c93400;
+}
+.work {
+  --phase: #7af1a7;
+  --ink: #008033;
+}
+.rest {
+  --phase: #51e8fb;
+  --ink: #007595;
+}
+.done {
+  --phase: #fff;
+  --ink: #161616;
+}
+
+:global(.dark) .prep {
+  --phase: #ffbe00;
+  --ink: #000;
+}
+:global(.dark) .work {
+  --phase: #00a96e;
+  --ink: #000;
+}
+:global(.dark) .rest {
+  --phase: #00b5ff;
+  --ink: #000;
+}
+:global(.dark) .done {
+  --phase: #1b1717;
+  --ink: #cac9c9;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/site';
-import { getProject, getProjects } from '@/lib/projects';
+import { getProject, getProjects, type Project } from '@/lib/projects';
 import Container from '@/components/Container';
 import { ArrowUpRightMiniIcon } from '@/components/Icons';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
@@ -14,7 +14,7 @@ import { PageDescription, PageTitle } from '@/components/ui/PageLayout';
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Slugs without an MDX file return a 404
+// Slugs without an MDX file return a 404, and so do drafts in production
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -31,9 +31,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+function Cover({ cover, link }: Pick<Project, 'cover' | 'link'>) {
+  if (typeof cover === 'function') {
+    const OwnCover = cover;
+    return <OwnCover />;
+  }
+
+  return <ProjectCover image={cover.image} alt={cover.alt} link={link} />;
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { project, Content, headings } = await getProject((await params).slug);
-  const { slug, title, description, year, link, tags, cover } = project;
+  const { slug, title, description, year, link, tags, cover, draft } = project;
 
   return (
     <>
@@ -59,6 +68,7 @@ export default async function ProjectPage({ params }: Props) {
                 </PageDescription>
               </FadeIn>
               <FadeIn className="mt-5 flex flex-wrap gap-2">
+                {draft && <Badge>Draft</Badge>}
                 <Badge variant="outline">{year}</Badge>
                 {tags.map((tag) => (
                   <TechBadge key={tag} tag={tag} />
@@ -83,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
         </FadeInStagger>
 
         <div className="mx-auto mt-14 max-w-3xl px-6 sm:px-8">
-          <ProjectCover image={cover.image} alt={cover.alt} link={link} />
+          <Cover cover={cover} link={link} />
         </div>
 
         <Container className="mt-16">

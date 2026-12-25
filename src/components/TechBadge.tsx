@@ -14,6 +14,9 @@ const TAG_COLORS: Record<string, string> = {
   GraphQL: 'bg-nord-orange/50 dark:bg-nord-orange/20',
   AWS: 'bg-nord-yellow/50 dark:bg-nord-yellow/20',
   Mapbox: 'bg-nord-green/50 dark:bg-nord-green/20',
+  PWA: 'bg-nord-purple/50 dark:bg-nord-purple/20',
+  IndexedDB: 'bg-nord-green/50 dark:bg-nord-green/20',
+  'Web Audio': 'bg-nord-yellow/50 dark:bg-nord-yellow/20',
 };
 
 export function TechBadge({ tag }: { tag: string }) {

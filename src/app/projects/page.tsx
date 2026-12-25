@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 function ProjectCard({ project }: { project: Project }) {
-  const { slug, title, description, year, tags } = project;
+  const { slug, title, description, year, tags, draft } = project;
 
   return (
     <Link className="group block rounded-xl" href={`/projects/${slug}`}>
@@ -35,6 +35,7 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
           <CardDescription className="mt-3">{description}</CardDescription>
           <div className="mt-2 flex flex-wrap gap-2">
+            {draft && <Badge>Draft</Badge>}
             <Badge variant="outline">{year}</Badge>
             {tags.map((tag) => (
               <TechBadge key={tag} tag={tag} />
