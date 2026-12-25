@@ -1,0 +1,117 @@
+/*
+  One sequence: the window lands tilted back, types its address, loads, and
+  paints the screenshot from the top. Where scroll-driven animations are
+  supported, it then stands upright as the page scrolls; elsewhere it rests
+  flat.
+*/
+.stage {
+  perspective: 1400px;
+}
+
+.browser {
+  --type-start: 0.8s;
+  --type-time: calc(var(--address-length) * 45ms);
+  --loaded: calc(var(--type-start) + var(--type-time) + 0.2s);
+
+  perspective: 1400px;
+  transform-origin: 50% 100%;
+  animation: land 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) backwards;
+}
+
+.tilt {
+  transform-origin: 50% 100%;
+  box-shadow: 0 40px 80px -48px rgb(46 52 64 / 0.45);
+}
+:global(.dark) .tilt {
+  box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.8);
+}
+
+.address {
+  animation-name: type;
+  animation-duration: var(--type-time);
+  animation-timing-function: steps(var(--address-length));
+  animation-delay: var(--type-start);
+  animation-fill-mode: backwards;
+}
+
+.loading {
+  transform-origin: left;
+  opacity: 0;
+  animation-name: load;
+  animation-duration: 1.1s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  animation-delay: var(--loaded);
+}
+
+.page {
+  animation-name: paint;
+  animation-duration: 1.1s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  animation-delay: calc(var(--loaded) + 0.45s);
+  animation-fill-mode: backwards;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(120px) rotateX(20deg);
+  }
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes load {
+  from {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes paint {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes tilt {
+  from {
+    transform: rotateX(24deg);
+  }
+}
+
+/* Fully tilted at the top of the page, upright after scrolling 60% of a screen */
+@supports (animation-timeline: scroll()) {
+  .tilt {
+    animation: tilt linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browser,
+  .address,
+  .loading,
+  .page,
+  .tilt {
+    animation: none;
+  }
+}

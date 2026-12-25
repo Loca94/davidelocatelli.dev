@@ -4,6 +4,7 @@ import { getProject, getProjects } from '@/lib/projects';
 import Container from '@/components/Container';
 import { ArrowUpRightMiniIcon } from '@/components/Icons';
 import { PageBreadcrumb } from '@/components/PageBreadcrumb';
+import { ProjectCover } from '@/components/animations/ProjectCover';
 import { TechBadge } from '@/components/TechBadge';
 import { FadeIn, FadeInStagger } from '@/components/animations/FadeIn';
 import { Prose } from '@/components/mdx/Prose';
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { project, Content, headings } = await getProject((await params).slug);
-  const { slug, title, description, year, link, tags } = project;
+  const { slug, title, description, year, link, tags, cover } = project;
 
   return (
     <>
@@ -43,17 +44,21 @@ export default async function ProjectPage({ params }: Props) {
         ]}
       />
       <TableOfContents headings={headings} />
-      <FadeInStagger>
-        <Container>
-          <article className="flex flex-col space-y-8">
+      <article>
+        <FadeInStagger>
+          <Container>
             <header>
               <FadeIn>
-                <PageTitle>{title}</PageTitle>
+                <PageTitle className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl">
+                  {title}
+                </PageTitle>
               </FadeIn>
               <FadeIn>
-                <PageDescription>{description}</PageDescription>
+                <PageDescription className="pt-4">
+                  {description}
+                </PageDescription>
               </FadeIn>
-              <FadeIn className="mt-4 flex flex-wrap gap-2">
+              <FadeIn className="mt-5 flex flex-wrap gap-2">
                 <Badge variant="outline">{year}</Badge>
                 {tags.map((tag) => (
                   <TechBadge key={tag} tag={tag} />
@@ -74,15 +79,21 @@ export default async function ProjectPage({ params }: Props) {
                 </FadeIn>
               )}
             </header>
+          </Container>
+        </FadeInStagger>
 
-            <FadeIn>
-              <Prose>
-                <Content />
-              </Prose>
-            </FadeIn>
-          </article>
+        <div className="mx-auto mt-14 max-w-3xl px-6 sm:px-8">
+          <ProjectCover image={cover.image} alt={cover.alt} link={link} />
+        </div>
+
+        <Container className="mt-16">
+          <FadeIn>
+            <Prose>
+              <Content />
+            </Prose>
+          </FadeIn>
         </Container>
-      </FadeInStagger>
+      </article>
     </>
   );
 }

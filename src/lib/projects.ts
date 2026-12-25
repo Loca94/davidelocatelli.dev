@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import type { MDXContent } from 'mdx/types';
+import type { StaticImageData } from 'next/image';
 import type { Heading } from '@/lib/types';
 
 // Exported as `project` by each file in `src/content/projects`
@@ -10,6 +11,7 @@ type ProjectDetails = {
   year: string;
   link?: string; // Left out when there's no public site
   tags: string[];
+  cover: { image: StaticImageData; alt: string }; // Shown in the header's browser window
 };
 
 export type Project = ProjectDetails & { slug: string };
